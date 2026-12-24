@@ -9,4 +9,9 @@ struct Measurements {
 extern const char* const roomNames[4];
 extern const char* const topics[4];
 void demoMeasurements(Measurements (&m)[4]);
-bool parseMeasurements(const uint8_t* payload, size_t length, Measurements& m);
+bool updateMeasurement(
+    const char* measurement,
+    const uint8_t* payload,
+    size_t length,
+    Measurements& m
+);
