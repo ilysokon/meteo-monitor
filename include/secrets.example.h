@@ -1,0 +1,6 @@
+#pragma once
+#define WIFI_SSID "YOUR_WIFI"
+#define WIFI_PASSWORD "YOUR_PASSWORD"
+#define MQTT_HOST "192.168.2.100"
+#define MQTT_USER "meteo"
+#define MQTT_PASSWORD "YOUR_PASSWORD"
