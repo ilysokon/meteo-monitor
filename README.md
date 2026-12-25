@@ -18,9 +18,46 @@ Arduino / PlatformIO firmware for the ESP32-S3 N16R8, AXS15231B QSPI LCD. Uses A
 ## Live MQTT
 Copy include/secrets.example.h to include/secrets.h, edit credentials and set DEMO_MODE=false in include/config.h. Use an MQTT broker reachable over Wi-Fi. Port 1883 is unencrypted; use only on a trusted isolated network. TLS is not implemented. Publish full JSON snapshots with retain enabled, QoS 1. Topic names are in src/measurements.cpp. The combined build subscribes to both livingroom and outdoor. Kafka-to-MQTT gateway is external to this firmware.
 
-Example living room payload:
+The payload is the same for the all measurements and is described by avro structure like below:
+
 ```json
-{"temperature":19.8,"humidity":57,"pressure":775.9,"co2":2665,"noise":60,"airQuality":"Poor"}
+{
+  "type": "record",
+  "name": "NetatmoEvent",
+  "namespace": "com.meteo.netatmo.serializer.avro.model",
+  "doc": "Netatmo event",
+  "fields": [
+    { "name": "deviceId", "type": "string" },
+    { "name": "moduleId", "type": "string" },
+    { "name": "value", "type": "double" },
+    { "name": "timestamp", "type": "long" }
+  ]
+}
 ```
-Outdoor: {"temperature":0.5,"humidity":78,"pm25":76,"airQuality":"Moderate"}
-Units: Celsius, percent, mmHg, ppm, dB. PM2.5 scale unspecified. Missing values display --. Bedroom title is English because built-in font is ASCII. STALE is based on receipt time, not source timestamp; retained old data can appear fresh. CO2 colors are configurable UI thresholds. No touchscreen navigation; combined is a separate build environment. The firmware is not compiled or hardware-tested here. Verify library version and board revision if build or display initialization fails.
+
+With each room based on the measurement of Netatmo Device the set of topics are associated with the payload as described above
+## 1 Outdoor
+    meteo/outdoor/measurements/temperature
+    meteo/outdoor/measurements/humidity
+## 2 Bedroom
+    meteo/bedroom/measurements/temperature
+    meteo/bedroom/measurements/humidity
+    meteo/bedroom/measurements/co2
+## 2 Babyroom
+    meteo/babyroom/measurements/temperature
+    meteo/babyroom/measurements/humidity
+    meteo/babyroom/measurements/co2
+## 3 Livingroom
+    meteo/livingroom/measurements/temperature
+    meteo/livingroom/measurements/humidity
+    meteo/livingroom/measurements/pressure
+    meteo/livingroom/measurements/co2
+    meteo/livingroom/measurements/noise
+```
+
+Units: Celsius, percent, mmHg, ppm, dB. PM2.5 scale unspecified. 
+Missing values display --. 
+STALE is based on receipt time, not source timestamp; retained old data can appear fresh. 
+CO2 colors are configurable UI thresholds. 
+No touchscreen navigation; combined is a separate build environment. 
+The firmware is not compiled or hardware-tested here. Verify library version and board revision if build or display initialization fails.
