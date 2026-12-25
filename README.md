@@ -36,6 +36,7 @@ The payload is the same for the all measurements and is described by avro struct
 ```
 
 With each room based on the measurement of Netatmo Device the set of topics are associated with the payload as described above
+Meteo-monitor subscribes to the set of topics based on below environment
 ## 1 Outdoor
     meteo/outdoor/measurements/temperature
     meteo/outdoor/measurements/humidity
@@ -53,6 +54,8 @@ With each room based on the measurement of Netatmo Device the set of topics are 
     meteo/livingroom/measurements/pressure
     meteo/livingroom/measurements/co2
     meteo/livingroom/measurements/noise
+## 4 Combined: Livingroom & Outdoor
+
 ```
 
 Units: Celsius, percent, mmHg, ppm, dB. PM2.5 scale unspecified. 
